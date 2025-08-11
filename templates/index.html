@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magical Music Player</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    
+    <div class="player-container">
+        <div class="upload-section">
+            <input type="file" id="fileInput" multiple accept="audio/*" style="display: none;">
+            <button class="upload-btn" id="uploadBtn">📁 Add Music Files</button>
+            <button class="upload-btn" id="refreshBtn">🔄 Refresh Playlist</button>
+        </div>
+
+        <div class="playlist-header">
+            <h1 class="playlist-title">MAGICAL PLAYER</h1>
+        </div>
+
+        <div class="main-display">
+            <div class="music-icon"></div>
+            <div class="current-song-info">
+                <h3 id="currentTitle">Select a song</h3>
+                <p id="currentArtist">Upload your music files</p>
+            </div>
+        </div>
+
+        <div class="song-list" id="songList">
+            <div class="loading">Upload your music files to get started! 🎵</div>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="time-display">
+                <span id="currentTime">0:00</span>
+                <span id="totalTime">0:00</span>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="control-btn" id="prevBtn" title="Previous Song">⏮</button>
+            <button class="control-btn play-btn" id="playBtn" title="Play/Pause">▶</button>
+            <button class="control-btn" id="nextBtn" title="Next Song">⏭</button>
+        </div>
+    </div>
+
+    <audio id="audioPlayer" preload="metadata"></audio>
+
+    <!-- External JavaScript -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
