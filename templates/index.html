@@ -5,38 +5,49 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Magical Music Player</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta name="description" content="A beautiful and modern music player with AI features">
+    <meta name="keywords" content="music player, AI, playlist, audio">
 </head>
 <body>
-    <div class="stars" id="stars"></div>
-    
-    <div class="player-container">
+    <!-- Ambient stars for background effects -->
+    <div class="stars" id="stars" aria-hidden="true"></div>
+
+    <div class="container player-container">
+        <!-- Header -->
+        <div class="header">
+            <h1 class="app-title">Magical Music Player</h1>
+            <p class="song-count" id="songCount">0 songs</p>
+        </div>
+
+        <!-- Upload Section -->
         <div class="upload-section">
-            <input type="file" id="fileInput" multiple accept="audio/*" style="display: none;">
-            <button class="upload-btn" id="uploadBtn">📁 Add Music Files</button>
-            <button class="upload-btn" id="refreshBtn">🔄 Refresh Playlist</button>
+            <input type="file" id="fileInput" multiple accept="audio/*" style="display: none;" aria-label="Select music files">
+            <button class="upload-btn" id="uploadBtn" aria-label="Add music files to playlist">
+                <span class="btn-icon">📁</span>
+                <span class="btn-text">Add Music Files</span>
+            </button>
+            <button class="upload-btn" id="refreshBtn" aria-label="Refresh playlist">
+                <span class="btn-icon">🔄</span>
+                <span class="btn-text">Refresh</span>
+            </button>
+            <button class="upload-btn ai-btn" id="aiInsightsBtn" aria-label="Get AI insights">
+                <span class="btn-icon">🤖</span>
+                <span class="btn-text">AI Insights</span>
+            </button>
         </div>
 
-        <div class="playlist-header">
-            <h1 class="playlist-title">MAGICAL PLAYER</h1>
+        <!-- Main Player Display -->
+        <div class="player-display" id="playerDisplay">
+            <div class="default-album-icon" id="albumIcon">♪</div>
+            <img class="current-album-art" id="albumArt" style="display: none;" alt="Album Art">
+            <h2 class="song-title" id="songTitle">Select a song</h2>
+            <p class="song-artist" id="songArtist">Upload your music files</p>
+            <p class="song-album" id="songAlbum" style="display: none;"></p>
         </div>
 
-        <div class="main-display">
-            <div class="music-icon"></div>
-            <div class="current-song-info">
-                <h3 id="currentTitle">Select a song</h3>
-                <p id="currentArtist">Upload your music files</p>
-            </div>
-        </div>
-
-        <div class="song-list" id="songList">
-            <div class="loading">Upload your music files to get started! 🎵</div>
-        </div>
-
+        <!-- Progress Bar -->
         <div class="progress-container">
-            <div class="progress-bar" id="progressBar">
+            <div class="progress-bar" id="progressBar" role="slider" tabindex="0" aria-label="Playback progress">
                 <div class="progress-fill" id="progressFill"></div>
             </div>
             <div class="time-display">
@@ -45,16 +56,43 @@
             </div>
         </div>
 
+        <!-- Controls -->
         <div class="controls">
-            <button class="control-btn" id="prevBtn" title="Previous Song">⏮</button>
-            <button class="control-btn play-btn" id="playBtn" title="Play/Pause">▶</button>
-            <button class="control-btn" id="nextBtn" title="Next Song">⏭</button>
+            <button class="control-btn" id="prevBtn" aria-label="Previous track">⏮</button>
+            <button class="control-btn play-btn" id="playBtn" aria-label="Play or pause">▶</button>
+            <button class="control-btn" id="nextBtn" aria-label="Next track">⏭</button>
+        </div>
+
+        <!-- Song List -->
+        <div class="song-list" id="songList" role="listbox" aria-label="Playlist">
+            <!-- Songs will be loaded here -->
         </div>
     </div>
 
+    <!-- Hidden Audio Element -->
     <audio id="audioPlayer" preload="metadata"></audio>
 
-    <!-- External JavaScript -->
+    <!-- Keyboard shortcuts help -->
+    <div class="keyboard-help" id="keyboardHelp" style="display: none;" role="dialog" aria-label="Keyboard shortcuts">
+        <div class="help-content">
+            <h3>Keyboard Shortcuts</h3>
+            <ul>
+                <li><kbd>Space</kbd> - Play/Pause</li>
+                <li><kbd>←</kbd> - Previous Song</li>
+                <li><kbd>→</kbd> - Next Song</li>
+                <li><kbd>↑</kbd> - Volume Up</li>
+                <li><kbd>↓</kbd> - Volume Down</li>
+                <li><kbd>Ctrl</kbd> + <kbd>H</kbd> - Help</li>
+            </ul>
+            <button class="help-close" onclick="document.getElementById('keyboardHelp').style.display='none'">Close</button>
+        </div>
+    </div>
+
+    <!-- Drag indicator -->
+    <div class="drag-indicator" id="dragIndicator">
+        Drop your music files here! 🎵
+    </div>
+
     <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 </body>
 </html>
